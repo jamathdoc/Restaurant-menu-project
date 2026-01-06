@@ -1,0 +1,180 @@
+/* Basic reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Prevent sticky nav from covering headings when clicking links */
+  scroll-padding-top: 72px;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  color: #111;
+  background: #fff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Layout wrapper */
+.wrap {
+  width: min(980px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: #fff;
+  padding: 0.75rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 50;
+}
+
+/* Header */
+.site-header {
+  padding: 3rem 0 1.25rem;
+}
+
+.restaurant-name {
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.9rem;
+}
+
+.tagline {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.15;
+  max-width: 28ch;
+}
+
+/* Nav */
+.menu-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #fff;
+  border-top: 1px solid #111;
+  border-bottom: 1px solid #111;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 0;
+}
+
+.menu-nav a {
+  padding: 0.25rem 0.4rem;
+  border-radius: 0.35rem;
+}
+
+.menu-nav a:hover {
+  text-decoration: underline;
+}
+
+/* Menu sections */
+.menu {
+  padding: 1.5rem 0 3rem;
+}
+
+.menu-section {
+  padding: 2.25rem 0;
+  border-bottom: 1px solid #111;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.section-note {
+  margin: 0.35rem 0 1.25rem;
+  color: #333;
+}
+
+/* Items grid */
+.menu-items {
+  display: grid;
+  gap: 1rem;
+}
+
+.menu-item {
+  padding-top: 1rem;
+  border-top: 1px solid #111;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.item-name {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.item-price {
+  margin: 0;
+  white-space: nowrap;
+  color: #333;
+}
+
+.item-description {
+  margin: 0.35rem 0 0;
+  color: #333;
+  max-width: 60ch;
+}
+
+/* Footer */
+.site-footer {
+  padding: 2rem 0 3rem;
+}
+
+.site-footer p {
+  margin: 0.35rem 0;
+}
+
+.fine-print {
+  margin-top: 1rem;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+/* Desktop */
+@media (min-width: 820px) {
+  .tagline {
+    font-size: 2.2rem;
+  }
+
+  .menu-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 2rem;
+  }
+}
